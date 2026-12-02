@@ -1,7 +1,8 @@
-from pypdf import PdfReader
 from backend.constants import DATA_PATH
+from pypdf import PdfReader
 
 all_text = ""
+
 
 def extract_text_from_pdf(path) -> str:
     all_text = ""
@@ -11,14 +12,16 @@ def extract_text_from_pdf(path) -> str:
         text = page.extract_text()
         if text:
             all_text += text + "\n"
-    
+
     return all_text
 
+
 def export_txt(text, path):
-    with open(path, 'w') as f:
+    with open(path, "w") as f:
         f.write(text)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     for pdf_path in DATA_PATH.glob("*.pdf"):
         pdf_text = extract_text_from_pdf(pdf_path)
 
