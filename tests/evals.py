@@ -78,7 +78,7 @@ async def query_rag(prompt: str) -> str:
 
 async def main():
     report = await dataset.evaluate(query_rag)
-    report.print()
+    report.print(include_input=True, include_output=True, include_reasons=True)
 
     total = len(report.cases)
 
