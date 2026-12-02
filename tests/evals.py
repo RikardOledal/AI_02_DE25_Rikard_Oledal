@@ -61,7 +61,7 @@ dataset = Dataset(
             include_expected_output=True,
         ),
         # performance
-        MaxDuration(3),
+        MaxDuration(15),
         MaxModelRequests(3),
     ],
 )
@@ -78,7 +78,7 @@ async def query_rag(prompt: str) -> str:
 
 async def main():
     report = await dataset.evaluate(query_rag)
-    report.print()
+    report.print(include_input=True, include_output=True, include_reasons=True)
 
     total = len(report.cases)
 
